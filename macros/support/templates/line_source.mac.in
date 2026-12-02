@@ -1,0 +1,24 @@
+# Seeded 1 MeV Compton line-source job. Render with jobs/ihep/run_line_source_job.sh.
+
+/random/setSeeds RANDOM_SEED1 RANDOM_SEED2
+/run/numberOfThreads N_THREADS_PLACEHOLDER
+# Optional geometry. Uncomment before initialization to enable.
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-job output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+
+/output/studyMode compton
+/output/path "OUTPUT_PATH_PLACEHOLDER"
+
+/control/execute common/gamma_1mev_diagonal_line_source.mac
+/run/beamOn N_EVENTS_PLACEHOLDER

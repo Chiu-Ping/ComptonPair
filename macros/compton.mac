@@ -1,0 +1,22 @@
+# 10,000 primary 1 MeV gammas from the diagonal line source.
+# For multiple seed pairs, use run/run_line_source.sh.
+
+/run/numberOfThreads 1
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-run output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+/output/studyMode compton
+/output/path data/compton_line_source
+
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+
+/control/execute common/gamma_1mev_diagonal_line_source.mac
+/run/beamOn 10000

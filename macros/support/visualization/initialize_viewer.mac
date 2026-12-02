@@ -1,0 +1,22 @@
+# Interactive startup for CompatonPair.
+/control/verbose 2
+/control/saveHistory
+/run/verbose 2
+# /run/numberOfThreads 4
+
+# The default viewer uses tapered BGO and a roughened CsI surface.
+/detector/bgoTapered true
+/detector/csiRoughened true
+
+/control/execute detector.mac
+
+# Optional ROOT and SiPM overrides. Uncomment and edit to apply.
+# /output/writeRoot true
+# /output/writeText true
+# /output/writeCsv true
+# /output/fileName CompatonPair.root
+# /output/sipmPDE true
+# /output/sipmPDECurve /absolute/path/to/sipm_pde.csv
+# /output/sipmTimeSmearing true
+# /output/sipmWaveforms false
+# /output/writeRawSiPMHits false

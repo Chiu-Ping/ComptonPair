@@ -1,0 +1,20 @@
+# Run a single 600 keV gamma from the default point source.
+
+# Optional geometry. Uncomment before initialization to enable.
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-run output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+
+/process/optical/scintillation/setFiniteRiseTime true
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/gun/particle gamma
+/gun/energy 0.6 MeV
+/run/beamOn 1

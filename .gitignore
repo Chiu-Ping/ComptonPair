@@ -1,0 +1,34 @@
+# CMake build trees and in-source build products
+/build/
+/build-*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/Makefile
+/cmake_install.cmake
+/install_manifest*.txt
+/compile_commands.json
+/Geant4DatasetFallbacks.hh
+/macro_aliases/
+/CompatonPair
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.dSYM/
+
+# Simulation output and generated campaign files
+/data/
+/run/data/
+/run/campaigns/
+/run/logs*/
+*.root
+*.log
+G4History.macro
+
+# Local files
+.DS_Store
+._*

@@ -1,0 +1,11 @@
+# Shared batch output and SiPM settings. Execute after /run/initialize.
+# For per-run changes, add overrides in your study macro after this include.
+/output/writeRoot true
+# /output/writeText true
+# /output/writeCsv true
+# /output/fileName CompatonPair.root
+/output/sipmPDE true
+# /output/sipmPDECurve /absolute/path/to/sipm_pde.csv
+/output/sipmTimeSmearing true
+/output/sipmWaveforms false
+/output/writeRawSiPMHits false

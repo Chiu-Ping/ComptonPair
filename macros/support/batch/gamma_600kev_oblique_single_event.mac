@@ -1,0 +1,21 @@
+# One 600 keV gamma using the near-detector oblique source from G4Simulation.
+# Optional geometry. Uncomment before initialization to enable.
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-run output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+
+/process/optical/scintillation/setFiniteRiseTime true
+/control/execute common/near_detector_point_source.mac
+/output/path gamma_600kev_oblique
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/gun/particle gamma
+/gun/energy 0.6 MeV
+/run/beamOn 1

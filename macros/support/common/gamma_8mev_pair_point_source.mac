@@ -1,0 +1,7 @@
+# Original SimuCodes pair-production source. Execute after /run/initialize.
+/output/studyMode pair
+/primary/useLineSource false
+/primary/sourcePoint 0 0 -1000 mm
+/primary/endPoint 0 0 -25 mm
+/gun/particle gamma
+/gun/energy 8 MeV

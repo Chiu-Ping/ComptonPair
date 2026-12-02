@@ -1,0 +1,9 @@
+# Archived SimuCodes geometry. Execute after /run/initialize.
+/gun/particle gamma
+/gun/energy 1 MeV
+/primary/useLineSource true
+/primary/lineStart -10.0 -10.0 -1005.0 mm
+/primary/lineEnd 10.0 10.0 -1000.0 mm
+/primary/incidentPlaneZ -25.1 mm
+/primary/planeHalfX 25.0 mm
+/primary/planeHalfY 25.0 mm

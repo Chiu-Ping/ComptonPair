@@ -1,0 +1,23 @@
+# 1 MeV gamma scan with an explicit source position and aim point.
+
+/run/numberOfThreads 20
+# Optional geometry. Uncomment before initialization to enable.
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-job output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+
+/output/path OUTPUT_PATH_PLACEHOLDER
+/primary/sourcePoint SOURCE_X SOURCE_Y SOURCE_Z mm
+/primary/endPoint ENDPOINT_X ENDPOINT_Y ENDPOINT_Z mm
+
+/run/beamOn 100000

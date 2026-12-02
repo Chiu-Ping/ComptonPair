@@ -1,0 +1,31 @@
+# Seeded 8 MeV pair-production job. Fill the seed and output placeholders.
+
+/random/setSeeds RANDOM_SEED1 RANDOM_SEED2
+/run/numberOfThreads 20
+# Optional geometry. Uncomment before initialization to enable.
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-job output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+
+/output/path "OUTPUT_PATH_PLACEHOLDER"
+/control/execute common/gamma_8mev_pair_point_source.mac
+
+# Uncomment the source overrides to use a line source in pair mode.
+# /primary/useLineSource true
+# /primary/lineStart -10 -10 -1005 mm
+# /primary/lineEnd 10 10 -1000 mm
+# /primary/incidentPlaneZ -25.1 mm
+# /primary/planeHalfX 25 mm
+# /primary/planeHalfY 25 mm
+
+/run/beamOn 1000

@@ -1,0 +1,20 @@
+# 1,000 primary 8 MeV gammas from the axial point source.
+
+/run/numberOfThreads 1
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-run output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+/output/path data/pair_production
+
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+
+/control/execute common/gamma_8mev_pair_point_source.mac
+/run/beamOn 1000

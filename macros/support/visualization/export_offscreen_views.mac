@@ -1,0 +1,71 @@
+# Export detector views in several image formats.
+
+# Optional geometry. Uncomment for a fresh session before initialization.
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+# Optional ROOT and SiPM overrides. Uncomment and edit to apply.
+# /output/writeRoot true
+# /output/writeText true
+# /output/writeCsv true
+# /output/fileName CompatonPair.root
+# /output/sipmPDE true
+# /output/sipmPDECurve /absolute/path/to/sipm_pde.csv
+# /output/sipmTimeSmearing true
+# /output/sipmWaveforms false
+# /output/writeRawSiPMHits false
+
+# Open an offscreen viewer and reuse the current scene when available.
+/vis/verbose confirmations
+
+/control/getVal CompatonPairExportHandler /vis/viewer/create 0
+/vis/open TSG_OFFSCREEN
+/control/strdoif {CompatonPairExportHandler} == none /vis/drawVolume
+/control/strdoif {CompatonPairExportHandler} == none /vis/geometry/set/visibility World 0 false
+/control/strdoif {CompatonPairExportHandler} == none /vis/viewer/set/viewpointVector 1 1.25 -1.15
+/control/unalias CompatonPairExportHandler
+
+# Save two sequences of detector and event views.
+/vis/viewer/rebuild
+/run/beamOn 10
+/vis/viewer/rebuild
+
+/vis/tsg/offscreen/set/file auto B1_ true
+/vis/viewer/rebuild
+/run/beamOn 10
+/vis/viewer/rebuild
+
+# Export the same scene in the requested image formats.
+/vis/tsg/offscreen/set/format zb_png
+/vis/tsg/offscreen/set/file B1_zb.png
+/vis/viewer/rebuild
+
+/vis/tsg/offscreen/set/format zb_jpeg
+/vis/tsg/offscreen/set/file B1_zb.jpeg
+/vis/viewer/rebuild
+
+/vis/tsg/offscreen/set/format gl2ps_ps
+/vis/tsg/offscreen/set/file B1_gl2ps.ps
+/vis/viewer/rebuild
+
+# Export a PostScript view with transparent objects hidden.
+/vis/tsg/offscreen/set/transparency false
+/vis/tsg/offscreen/set/file B1_no_transparency_gl2ps.ps
+/vis/viewer/rebuild
+/vis/tsg/offscreen/set/transparency true
+
+# Export a larger JPEG.
+/vis/tsg/offscreen/set/size 2000 1500
+/vis/tsg/offscreen/set/format zb_jpeg
+/vis/tsg/offscreen/set/file B1_2000_1500_zb.jpeg
+/vis/viewer/rebuild
+
+# Restore the viewer size for the final JPEG.
+/vis/tsg/offscreen/set/size 0 0
+
+/vis/tsg/offscreen/set/format zb_jpeg
+/vis/tsg/offscreen/set/file B1_600_600_zb.jpeg
+/vis/viewer/rebuild
+
+/vis/verbose warnings

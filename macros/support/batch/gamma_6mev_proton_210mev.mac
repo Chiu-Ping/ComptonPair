@@ -1,0 +1,23 @@
+# Run 1,000 events per particle with separate output directories.
+
+# Optional geometry. Uncomment before initialization to enable.
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-run output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+
+/control/verbose 2
+/run/verbose 2
+/output/path gamma_6mev
+/gun/particle gamma
+/gun/energy 6 MeV
+/run/printProgress 100
+/run/beamOn 1000
+/output/path proton_210mev
+/gun/particle proton
+/gun/energy 210 MeV
+/run/beamOn 1000

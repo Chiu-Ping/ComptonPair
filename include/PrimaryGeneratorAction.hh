@@ -1,0 +1,85 @@
+//
+// ********************************************************************
+// * License and Disclaimer                                           *
+// *                                                                  *
+// * The  Geant4 software  is  copyright of the Copyright Holders  of *
+// * the Geant4 Collaboration.  It is provided  under  the terms  and *
+// * conditions of the Geant4 Software License,  included in the file *
+// * LICENSE and available at  http://cern.ch/geant4/license .  These *
+// * include a list of copyright holders.                             *
+// *                                                                  *
+// * Neither the authors of this software system, nor their employing *
+// * institutes,nor the agencies providing financial support for this *
+// * work  make  any representation or  warranty, express or implied, *
+// * regarding  this  software system or assume any liability for its *
+// * use.  Please see the license in the file  LICENSE  and URL above *
+// * for the full disclaimer and the limitation of liability.         *
+// *                                                                  *
+// * This  code  implementation is the result of  the  scientific and *
+// * technical work of the GEANT4 collaboration.                      *
+// * By using,  copying,  modifying or  distributing the software (or *
+// * any work based  on the software)  you  agree  to acknowledge its *
+// * use  in  resulting  scientific  publications,  and indicate your *
+// * acceptance of all terms of the Geant4 Software license.          *
+// ********************************************************************
+//
+//
+/// \file B1/include/PrimaryGeneratorAction.hh
+/// \brief Definition of the B1::PrimaryGeneratorAction class
+
+#ifndef B1PrimaryGeneratorAction_h
+#define B1PrimaryGeneratorAction_h 1
+
+#include "G4VUserPrimaryGeneratorAction.hh"
+#include "G4ParticleGun.hh"
+#include "G4SystemOfUnits.hh"
+#include "G4ThreeVector.hh"
+#include "globals.hh"
+
+class G4ParticleGun;
+class G4Event;
+class G4Box;
+class G4GenericMessenger;
+
+/// The primary generator action class with particle gun.
+///
+/// The default kinematic is a 6 MeV gamma, randomly distribued
+/// in front of the phantom across 80% of the (X,Y) phantom size.
+
+
+
+class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
+{
+  public:
+    PrimaryGeneratorAction();
+    ~PrimaryGeneratorAction() override;
+
+    // method from the base class
+    void GeneratePrimaries(G4Event*) override;
+
+    // method to access particle gun
+    const G4ParticleGun* GetParticleGun() const { return fParticleGun; }
+
+  private:
+    G4ParticleGun* fParticleGun = nullptr; // pointer a to G4 gun class
+    G4Box *fEnvelopeBox = nullptr;
+    G4GenericMessenger* fMessenger = nullptr;
+    // Existing point-source mode
+    G4ThreeVector fSourcePoint = G4ThreeVector(0. * mm, 0. * mm, -1000. * mm);
+    G4ThreeVector fEndPoint    = G4ThreeVector(0. * mm, 0. * mm, -25. * mm);
+
+    // Finite-distance line-source mode
+    G4bool fUseLineSource = false;
+
+    // Archived SimuCodes diagonal line around 1 m from the detector.
+    G4ThreeVector fLineStart = G4ThreeVector(-10.0 * mm, -10.0 * mm, -1005.0 * mm);
+    G4ThreeVector fLineEnd = G4ThreeVector(10.0 * mm, 10.0 * mm, -1000.0 * mm);
+
+    // Uniformly sampled target point on the -Z detector entrance plane
+    G4double fIncidentPlaneZ = -25.1 * mm;
+    G4double fPlaneHalfX = 25.0 * mm;
+    G4double fPlaneHalfY = 25.0 * mm;
+
+};
+
+#endif

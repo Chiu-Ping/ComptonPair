@@ -1,0 +1,23 @@
+#pragma once
+
+#include <cstdlib>
+#include <filesystem>
+#include <initializer_list>
+#include <utility>
+
+inline void ConfigureGeant4DatasetFallbacks() {
+#if defined(__unix__) || defined(__APPLE__)
+  if (std::getenv("GEANT4_DATA_DIR")) {
+    return;
+  }
+
+  const std::initializer_list<std::pair<const char*, const char*>> nestedDatasets = {
+@GEANT4_NESTED_DATASETS@  };
+  for (const auto& [name, path] : nestedDatasets) {
+    std::error_code error;
+    if (!std::getenv(name) && std::filesystem::is_directory(path, error)) {
+      ::setenv(name, path, 0);
+    }
+  }
+#endif
+}

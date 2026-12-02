@@ -1,0 +1,26 @@
+# G4Simulation exposure using the near-detector oblique source.
+/run/numberOfThreads 4
+# Optional geometry. Uncomment before initialization to enable.
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-run output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+
+/control/execute common/near_detector_point_source.mac
+/control/verbose 2
+/run/verbose 2
+/run/printProgress 100
+
+/output/path gamma_6mev_10k
+/gun/particle gamma
+/gun/energy 6 MeV
+/run/beamOn 10000
+
+/output/path proton_210mev_10k
+/gun/particle proton
+/gun/energy 210 MeV
+/run/beamOn 10000

@@ -1,0 +1,21 @@
+# 100 gamma events using the near-detector oblique source from G4Simulation.
+/run/numberOfThreads 10
+# Optional geometry. Uncomment before initialization to enable.
+# /detector/bgoTapered true
+# /detector/csiRoughened true
+/run/initialize
+
+/control/execute common/batch_output.mac
+# Add per-run output overrides here.
+# /output/writeText true
+# /output/writeCsv true
+
+/control/execute common/near_detector_point_source.mac
+/output/path gamma_1mev_100_events
+/control/verbose 0
+/run/verbose 0
+/event/verbose 0
+/tracking/verbose 0
+/gun/particle gamma
+/gun/energy 1 MeV
+/run/beamOn 100
